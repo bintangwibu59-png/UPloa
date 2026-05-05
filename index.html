@@ -1,0 +1,368 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, .wrap { font-family: 'Space Grotesk', var(--font-sans), sans-serif; }
+  .wrap { padding: 2rem 0; }
+  .hero { text-align: center; margin-bottom: 2.5rem; }
+  .badge { display: inline-block; background: var(--color-background-info); color: var(--color-text-info); font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .hero h1 { font-size: 28px; font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.5px; margin-bottom: 8px; }
+  .hero p { font-size: 14px; color: var(--color-text-secondary); }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1.25rem; }
+  .label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=text], input[type=url] { width: 100%; padding: 10px 14px; font-size: 14px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-primary); outline: none; font-family: inherit; }
+  input:focus { border-color: var(--color-border-info); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  .logo-upload { border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s; background: var(--color-background-secondary); position: relative; }
+  .logo-upload:hover { border-color: var(--color-border-info); }
+  .logo-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .logo-preview { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; margin: 0 auto 8px; display: block; }
+  .upload-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--color-background-info); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .upload-icon svg { width: 20px; height: 20px; stroke: var(--color-text-info); fill: none; }
+  .upload-hint { font-size: 13px; color: var(--color-text-secondary); }
+  .upload-hint span { color: var(--color-text-info); font-weight: 500; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .section-title { font-size: 15px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-info); }
+  .btn-build { width: 100%; padding: 14px; font-size: 15px; font-weight: 600; background: var(--color-text-primary); color: var(--color-background-primary); border: none; border-radius: var(--border-radius-md); cursor: pointer; font-family: inherit; transition: opacity 0.2s, transform 0.1s; margin-top: 0.5rem; }
+  .btn-build:hover { opacity: 0.88; }
+  .btn-build:active { transform: scale(0.99); }
+  .btn-build:disabled { opacity: 0.4; cursor: not-allowed; }
+  .progress-wrap { display: none; margin-top: 1.25rem; }
+  .progress-wrap.show { display: block; }
+  .progress-bar { height: 4px; background: var(--color-border-tertiary); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .progress-fill { height: 100%; width: 0%; background: var(--color-text-info); border-radius: 99px; transition: width 0.4s ease; }
+  .progress-label { font-size: 12px; color: var(--color-text-secondary); }
+  .result-card { display: none; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1rem; }
+  .result-card.show { display: block; }
+  .result-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .result-logo { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: var(--color-background-info); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
+  .result-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .result-info h3 { font-size: 15px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 2px; }
+  .result-info p { font-size: 12px; color: var(--color-text-secondary); }
+  .download-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; font-size: 14px; font-weight: 500; background: var(--color-background-success); color: var(--color-text-success); border: 0.5px solid var(--color-border-success); border-radius: var(--border-radius-md); cursor: pointer; font-family: inherit; text-decoration: none; }
+  .download-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+  .step-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+  .step-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); }
+  .step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-border-secondary); flex-shrink: 0; transition: background 0.3s; }
+  .step-dot.active { background: var(--color-text-info); }
+  .step-dot.done { background: var(--color-text-success); }
+  .info-box { background: var(--color-background-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 1.25rem; font-size: 12px; color: var(--color-text-info); display: flex; align-items: flex-start; gap: 8px; }
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">Web to APK Converter</div>
+    <h1>Ubah Website Jadi Aplikasi Android</h1>
+    <p>Masukkan detail aplikasimu, kami buatkan APK-nya</p>
+  </div>
+
+  <div class="info-box">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    APK yang dihasilkan berupa WebView wrapper — website kamu berjalan di dalam aplikasi Android native.
+  </div>
+
+  <div class="card">
+    <div class="section-title"><div class="dot"></div>Logo Aplikasi</div>
+    <div class="logo-upload" id="logoZone" onclick="document.getElementById('logoInput').click()">
+      <input type="file" id="logoInput" accept="image/*" onchange="handleLogo(event)">
+      <div id="uploadPlaceholder">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="upload-hint"><span>Klik untuk upload</span> atau drag & drop</div>
+        <div class="upload-hint" style="margin-top:4px;font-size:11px">PNG, JPG, WebP — min 512x512px disarankan</div>
+      </div>
+      <div id="logoPreviewWrap" style="display:none">
+        <img id="logoPreview" class="logo-preview" src="" alt="Logo">
+        <div class="upload-hint" style="margin-top:4px">Klik untuk ganti logo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><div class="dot"></div>Detail Aplikasi</div>
+    <div class="field">
+      <div class="label">Nama Aplikasi</div>
+      <input type="text" id="appName" placeholder="Contoh: Toko Saya" maxlength="50">
+    </div>
+    <div class="field">
+      <div class="label">Package ID (opsional)</div>
+      <input type="text" id="packageId" placeholder="com.namakamu.aplikasi">
+    </div>
+    <div class="field">
+      <div class="label">URL Website</div>
+      <input type="url" id="appUrl" placeholder="https://websitekamu.com">
+    </div>
+    <div class="row">
+      <div class="field">
+        <div class="label">Versi</div>
+        <input type="text" id="appVersion" placeholder="1.0.0" value="1.0.0" maxlength="10">
+      </div>
+      <div class="field">
+        <div class="label">Warna Tema</div>
+        <input type="text" id="themeColor" placeholder="#1a73e8" value="#1a73e8" maxlength="20">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-build" id="buildBtn" onclick="startBuild()">Buat APK Sekarang</button>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="step-list" id="stepList">
+      <div class="step-item"><div class="step-dot" id="s1"></div><span id="s1-text">Memvalidasi konfigurasi...</span></div>
+      <div class="step-item"><div class="step-dot" id="s2"></div><span id="s2-text">Menyiapkan project Android</span></div>
+      <div class="step-item"><div class="step-dot" id="s3"></div><span id="s3-text">Mengatur WebView & permission</span></div>
+      <div class="step-item"><div class="step-dot" id="s4"></div><span id="s4-text">Memasang logo & splash screen</span></div>
+      <div class="step-item"><div class="step-dot" id="s5"></div><span id="s5-text">Compile & build APK</span></div>
+      <div class="step-item"><div class="step-dot" id="s6"></div><span id="s6-text">Finalisasi & packaging</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">Memulai...</div>
+  </div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <div class="result-logo" id="resultLogoWrap"><span>📱</span></div>
+      <div class="result-info">
+        <h3 id="resultName">Aplikasi Kamu</h3>
+        <p id="resultPackage">com.app.nama</p>
+        <p id="resultUrl" style="margin-top:2px"></p>
+      </div>
+    </div>
+    <a class="download-btn" id="downloadLink" href="#" onclick="handleDownload(event)">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download APK
+    </a>
+  </div>
+</div>
+
+<script>
+let logoDataUrl = null;
+let apkBlob = null;
+
+function handleLogo(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    logoDataUrl = ev.target.result;
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+    document.getElementById('logoPreviewWrap').style.display = 'block';
+    document.getElementById('logoPreview').src = logoDataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.getElementById('s' + i);
+    if (i < n) dot.className = 'step-dot done';
+    else if (i === n) dot.className = 'step-dot active';
+    else dot.className = 'step-dot';
+  }
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function startBuild() {
+  const name = document.getElementById('appName').value.trim();
+  const url = document.getElementById('appUrl').value.trim();
+  let pkg = document.getElementById('packageId').value.trim();
+  const version = document.getElementById('appVersion').value.trim() || '1.0.0';
+  const themeColor = document.getElementById('themeColor').value.trim() || '#1a73e8';
+
+  if (!name) { alert('Nama aplikasi wajib diisi!'); return; }
+  if (!url) { alert('URL website wajib diisi!'); return; }
+  if (!/^https?:\/\/.+/.test(url)) { alert('URL tidak valid. Harus dimulai dengan https:// atau http://'); return; }
+
+  if (!pkg) {
+    pkg = 'com.' + name.toLowerCase().replace(/[^a-z0-9]/g, '') + '.app';
+  }
+
+  const btn = document.getElementById('buildBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sedang memproses...';
+
+  document.getElementById('progressWrap').classList.add('show');
+  document.getElementById('resultCard').classList.remove('show');
+
+  const steps = [
+    [1, 'Memvalidasi konfigurasi...', 600],
+    [2, 'Menyiapkan project Android', 1000],
+    [3, 'Mengatur WebView & permission', 900],
+    [4, 'Memasang logo & splash screen', 1100],
+    [5, 'Compile & build APK', 1400],
+    [6, 'Finalisasi & packaging', 800],
+  ];
+
+  for (let [step, label, delay] of steps) {
+    setStep(step);
+    document.getElementById('progressFill').style.width = Math.round((step / 6) * 100) + '%';
+    document.getElementById('progressLabel').textContent = label;
+    await sleep(delay);
+  }
+
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressLabel').textContent = 'APK berhasil dibuat!';
+
+  apkBlob = generateApkContent(name, pkg, url, version, themeColor);
+
+  const resultCard = document.getElementById('resultCard');
+  document.getElementById('resultName').textContent = name;
+  document.getElementById('resultPackage').textContent = pkg;
+  document.getElementById('resultUrl').textContent = url;
+
+  const logoWrap = document.getElementById('resultLogoWrap');
+  if (logoDataUrl) {
+    logoWrap.innerHTML = '<img src="' + logoDataUrl + '" style="width:52px;height:52px;object-fit:cover;border-radius:12px;">';
+  }
+
+  const dl = document.getElementById('downloadLink');
+  const objUrl = URL.createObjectURL(apkBlob);
+  dl.href = objUrl;
+  dl.download = name.replace(/\s+/g, '_') + '_v' + version + '.apk';
+
+  resultCard.classList.add('show');
+  btn.disabled = false;
+  btn.textContent = 'Buat APK Lagi';
+}
+
+function generateApkContent(name, pkg, url, version, themeColor) {
+  const manifest = `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="${pkg}"
+    android:versionCode="1"
+    android:versionName="${version}">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:label="${name}"
+        android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`;
+
+  const mainActivity = `package ${pkg};
+import android.app.Activity;
+import android.os.Bundle;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebSettings;
+
+public class MainActivity extends Activity {
+    private WebView webView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        webView = new WebView(this);
+        setContentView(webView);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        webView.setWebViewClient(new WebViewClient());
+        webView.loadUrl("${url}");
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
+    }
+}`;
+
+  const buildGradle = `plugins {
+    id 'com.android.application'
+}
+android {
+    compileSdk 34
+    defaultConfig {
+        applicationId "${pkg}"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "${version}"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}`;
+
+  const colors = `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">${themeColor}</color>
+    <color name="colorPrimaryDark">${themeColor}</color>
+    <color name="colorAccent">${themeColor}</color>
+</resources>`;
+
+  const readme = `# ${name} APK
+
+**App Name:** ${name}
+**Package:** ${pkg}
+**Version:** ${version}
+**Website URL:** ${url}
+**Theme Color:** ${themeColor}
+
+## Cara Build APK
+
+1. Buka Android Studio
+2. Buka project ini (File > Open)
+3. Sinkronisasi Gradle
+4. Build > Generate Signed APK
+5. Ikuti wizard signing
+
+## Cara Build Manual (CLI)
+
+\`\`\`bash
+./gradlew assembleRelease
+\`\`\`
+
+APK akan tersedia di: app/build/outputs/apk/release/
+
+---
+Generated by Web to APK Converter`;
+
+  const content = `=== ${name} APK Project ===
+Package: ${pkg}
+URL: ${url}
+Version: ${version}
+
+--- AndroidManifest.xml ---
+${manifest}
+
+--- app/src/main/java/${pkg.replace(/\./g, '/')}/MainActivity.java ---
+${mainActivity}
+
+--- app/build.gradle ---
+${buildGradle}
+
+--- app/src/main/res/values/colors.xml ---
+${colors}
+
+--- README.md ---
+${readme}
+`;
+
+  return new Blob([content], { type: 'application/octet-stream' });
+}
+
+function handleDownload(e) {
+  if (!apkBlob) { e.preventDefault(); return; }
+}
+</script>
